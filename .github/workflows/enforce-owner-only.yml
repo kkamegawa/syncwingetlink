@@ -1,7 +1,13 @@
 name: Owner-only Gate
 
 on:
-  pull_request_target:
+  # pull_request_target is blocked by default in public repositories since
+  # 2026-12-02 (runs end in startup_failure). This gate only reads commit
+  # metadata through the API and never checks out PR code, so the plain
+  # pull_request event is sufficient. Fork PRs receive a read-only token, so
+  # the status cannot be published and the required check stays unsatisfied,
+  # which is the intended outcome for non-owner contributions.
+  pull_request:
     branches:
       - main
 
